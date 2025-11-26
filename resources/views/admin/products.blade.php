@@ -79,9 +79,10 @@
     <td>
         <div class="list-icon-function">
             <a href="#" target="_blank"><div class="item eye"><i class="icon-eye"></i></div></a>
-            <a href="#"><div class="item edit"><i class="icon-edit-3"></i></div></a>
-            <form action="#" method="POST">
+            <a href="{{ route('admin.product.edit', ['id' => $product->id]) }}"><div class="item edit"><i class="icon-edit-3"></i></div></a>
+            <form action="{{ route('admin.product.delete', ['id' => $product->id]) }}" method="POST">
                 @csrf
+                @method('DELETE')
                 <div class="item text-danger delete"><i class="icon-trash-2"></i></div>
             </form>
         </div>
@@ -102,3 +103,25 @@
                             </div>
                         </div>
 @endsection
+
+@push('scripts')
+<script>
+    $(function() {
+        $('.delete').on('click', function(e){
+            e.preventDefault();
+            var form = $(this).closest('form');
+            swal({
+                title: "Are you sure?",
+                text: "Do you want to delete this record?",
+                icon: "warning",
+                buttons: ["No", "Yes"],
+                confirmButtonColor: '#dc345',
+            }).then(function(result){
+                if(result){
+                form.submit();
+                }
+            });
+        });
+    });
+</script>
+@endpush
