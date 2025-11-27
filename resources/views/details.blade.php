@@ -10,46 +10,26 @@
             <div class="product-single__image">
               <div class="swiper-container">
                 <div class="swiper-wrapper">
+
                   <div class="swiper-slide product-single__image-item">
-                    <img loading="lazy" class="h-auto" src="assets/images/products/product_0.jpg" width="674"
-                      height="674" alt="" />
-                    <a data-fancybox="gallery" href="../images/products/product_0.html" data-bs-toggle="tooltip"
-                      data-bs-placement="left" title="Zoom">
+                    <img loading="lazy" class="h-auto" src="{{  asset('uploads/products')   }}/{{ $product->image }}" width="674" height="674" alt="" />
+                    <a data-fancybox="gallery" href="{{ asset('uploads/products') }}/{{ $product->image }}" data-bs-toggle="tooltip" data-bs-placement="left" title="Zoom">
                       <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <use href="#icon_zoom" />
                       </svg>
                     </a>
                   </div>
+
+                  @foreach (explode(',', $product->images) as $gimg)
                   <div class="swiper-slide product-single__image-item">
-                    <img loading="lazy" class="h-auto" src="assets/images/products/product_0-1.jpg" width="674"
-                      height="674" alt="" />
-                    <a data-fancybox="gallery" href="../images/products/product_0-1.html" data-bs-toggle="tooltip"
-                      data-bs-placement="left" title="Zoom">
+                    <img loading="lazy" class="h-auto" src="{{ asset('uploads/products')  }}/{{ $gimg }}" width="674" height="674" alt="" />
+                    <a data-fancybox="gallery" href="{{ asset('uploads/products')  }}/{{ $gimg }}" data-bs-toggle="tooltip" data-bs-placement="left" title="Zoom">
                       <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <use href="#icon_zoom" />
                       </svg>
                     </a>
                   </div>
-                  <div class="swiper-slide product-single__image-item">
-                    <img loading="lazy" class="h-auto" src="assets/images/products/product_0-2.jpg" width="674"
-                      height="674" alt="" />
-                    <a data-fancybox="gallery" href="../images/products/product_0-2.html" data-bs-toggle="tooltip"
-                      data-bs-placement="left" title="Zoom">
-                      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <use href="#icon_zoom" />
-                      </svg>
-                    </a>
-                  </div>
-                  <div class="swiper-slide product-single__image-item">
-                    <img loading="lazy" class="h-auto" src="assets/images/products/product_0-3.jpg" width="674"
-                      height="674" alt="" />
-                    <a data-fancybox="gallery" href="../images/products/product_0-3.html" data-bs-toggle="tooltip"
-                      data-bs-placement="left" title="Zoom">
-                      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <use href="#icon_zoom" />
-                      </svg>
-                    </a>
-                  </div>
+                  @endforeach
                 </div>
                 <div class="swiper-button-prev"><svg width="7" height="11" viewBox="0 0 7 11"
                     xmlns="http://www.w3.org/2000/svg">
@@ -64,15 +44,12 @@
             <div class="product-single__thumbnail">
               <div class="swiper-container">
                 <div class="swiper-wrapper">
-                  <div class="swiper-slide product-single__image-item"><img loading="lazy" class="h-auto"
-                      src="assets/images/products/product_0.jpg" width="104" height="104" alt="" /></div>
-                  <div class="swiper-slide product-single__image-item"><img loading="lazy" class="h-auto"
-                      src="assets/images/products/product_0-1.jpg" width="104" height="104" alt="" /></div>
-                  <div class="swiper-slide product-single__image-item"><img loading="lazy" class="h-auto"
-                      src="assets/images/products/product_0-2.jpg" width="104" height="104" alt="" /></div>
-                  <div class="swiper-slide product-single__image-item"><img loading="lazy" class="h-auto"
-                      src="assets/images/products/product_0-3.jpg" width="104" height="104" alt="" /></div>
-                </div>
+                  <div class="swiper-slide product-single__image-item"><img loading="lazy" class="h-auto" src="{{ asset('uploads/products/thumbnails')   }}/{{ $product->image }}" width="104" height="104" alt="" /></div>
+                  @foreach (explode(',', $product->images) as $gimg)
+                  <div class="swiper-slide product-single__image-item"><img loading="lazy" class="h-auto" src="{{ asset('uploads/products/thumbnails')  }}/{{ $gimg }}" width="104" height="104" alt="" /></div>
+                     @endforeach
+                     </div>
+                 
               </div>
             </div>
           </div>
