@@ -491,7 +491,7 @@ class AdminController extends Controller
         {
             $order = Order::find($order_id);
             $orderItems = OrderItem::where('order_id', $order->id)->orderBy('id')->paginate(12);
-            $transanction = Transasction::where('order_id', $order_id)->first();
+            $transaction = Transasction::where('order_id', $order_id)->first();
             return view('admin.order-details', compact('order', 'orderItems', 'transaction'));
         }
 }

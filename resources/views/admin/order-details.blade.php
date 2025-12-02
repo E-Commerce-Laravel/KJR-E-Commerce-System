@@ -27,7 +27,7 @@
                                 <div class="wg-box">
                                     <div class="flex items-center justify-between gap10 flex-wrap">
                                         <div class="wg-filter flex-grow">
-                                            <h5>Ordered Items</h5>
+                                            <h5>Ordered Details</h5>
                                         </div>
                                         <a class="tf-button style-1 w208" href="{{ route('admin.orders') }}">Back</a>
                                     </div>
@@ -45,9 +45,9 @@
                                                 <tr>
                                                     <th>Order Date</th>
                                                     <td>{{ $order->created_at }}</td>
-                                                    <th>Mobile</th>
+                                                    <th>Delivered Date</th>
                                                     <td>{{ $order->delivered_date }}</td>
-                                                    <th>Zip Code</th>
+                                                    <th>Canceled Date</th>
                                                     <td>{{ $order->canceled_date }}</td>
                                                 </tr>
                                                 <tr>
@@ -90,7 +90,7 @@
                                                 </tr>
                                             </thead>
                                             <tbody>
-                                                @foreach ($orderItems as $items)
+                                                @foreach ($orderItems as $item)
                                                 <tr>
                                                     <td class="pname">
                                                         <div class="image">
