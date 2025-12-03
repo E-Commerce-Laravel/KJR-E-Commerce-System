@@ -19,6 +19,7 @@ class CartController extends Controller
     {
         $items = Cart::instance('cart')->content();
         return view('cart', compact('items'));
+        
     }
 
     public function add_to_cart(Request $request)
