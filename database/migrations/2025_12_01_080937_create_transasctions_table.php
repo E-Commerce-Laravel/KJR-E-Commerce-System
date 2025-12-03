@@ -11,11 +11,12 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('transasctions', function (Blueprint $table) {
+        Schema::create('transactions', function (Blueprint $table) {
             $table->id();
             $table->bigInteger('user_id')->unsigned();
             $table->bigInteger('order_id')->unsigned();
-            $table->enum('mode', ['cod', 'card', 'paypal']); /**$table->enum('mode', ['cod', 'card', 'paypal', 'gcash', 'bank_transfer', 'apple_pay', 'google_pay', 'bnpl']); */
+            $table->enum('mode', ['cod', 'card', 'paypal']);
+            /**$table->enum('mode', ['cod', 'card', 'paypal', 'gcash', 'bank_transfer', 'apple_pay', 'google_pay', 'bnpl']); */
             $table->enum('status', ['pending', 'approved', 'declined', 'refunded'])->default('pending');
             $table->timestamps();
             $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
@@ -28,6 +29,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('transasctions');
+        Schema::dropIfExists('transactions');
     }
 };

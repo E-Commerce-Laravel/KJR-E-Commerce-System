@@ -18,6 +18,6 @@ class Order extends Model
 
     public function transaction()
     {
-        return $this->hasOne(Transasction::class);
+        return $this->hasOne(Transaction::class);
     }
 }
