@@ -6,6 +6,7 @@ use App\Models\Address;
 use App\Models\Coupon;
 use App\Models\Order;
 use App\Models\OrderItem;
+use App\Models\Slide;
 use App\Models\Transaction;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -17,9 +18,9 @@ class CartController extends Controller
 {
     public function index()
     {
+        $slides = Slide::all(); // or whatever query you use
         $items = Cart::instance('cart')->content();
-        return view('cart', compact('items'));
-        
+        return view('cart', compact('items', 'slides'));
     }
 
     public function add_to_cart(Request $request)

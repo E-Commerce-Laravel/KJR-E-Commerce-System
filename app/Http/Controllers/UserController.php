@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Order;
 use App\Models\OrderItem;
+use App\Models\Slide;
 use App\Models\Transaction;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -13,7 +14,8 @@ class UserController extends Controller
 {
     public function index()
     {
-        return view('user.index');
+        $slides = Slide::all();
+        return view('user.index', compact('slides'));
     }
 
     public function orders()

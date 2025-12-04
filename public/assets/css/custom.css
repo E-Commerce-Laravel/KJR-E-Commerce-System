@@ -17,3 +17,9 @@
 .form-floating>.form-select {
     height: 48px;
 }
+
+.product-img {
+    width: auto;
+    height: auto;        /* keeps full image, no crop */
+    object-fit: contain; /* or 'scale-down' if you prefer */
+}

@@ -267,7 +267,7 @@
                     </table>
                 </div>
 
-                @if($or->status=='ordered')
+                @if($orders->status=='ordered')
                 <div class="wg-box mt-5 text-right">
                     <form action="{{ route('user.order.cancel') }}#orders" method="POST">
                         @csrf

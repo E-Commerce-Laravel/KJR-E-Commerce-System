@@ -14,6 +14,8 @@ use Illuminate\Support\Facades\Route;
 
 Auth::routes();
 
+
+
 Route::get('/', [HomeController::class, 'index'])->name('home.index');
 Route::get('/shop', [ShopController::class, 'index'])->name('shop.index');
 Route::get('/shop/{product_slug}', [ShopController::class, 'product_details'])->name('shop.product.details');
@@ -41,6 +43,10 @@ Route::get('/order-confirmation', [CartController::class, 'order_confirmation'])
 Route::post('/place-order', [CartController::class, 'place_an_order'])->name('place.order')->middleware('auth');
 
 
+
+
+
+
 Route::middleware('auth')->group(function () {
     Route::post('/cart/add', [CartController::class, 'store'])->name('cart.store');
     Route::post('/cart/remove', [CartController::class, 'destroy'])->name('cart.destroy');
@@ -48,6 +54,14 @@ Route::middleware('auth')->group(function () {
 Route::middleware('auth')->group(function () {
     Route::post('/cart/add', [CartController::class, 'add_to_cart'])->name('cart.add');
 });
+
+
+Route::get('/contact', [HomeController::class, 'contact'])->name('home.contact');
+Route::post('/contact/store', [HomeController::class, 'contact_store'])->name('home.contact.store');
+
+
+Route::get('/search', [HomeController::class, 'search'])->name('home.search');
+
 
 Route::middleware(['auth'])->group(function () {
     Route::get('/account-dashboard', [UserController::class, 'index'])->name('user.index');
@@ -72,6 +86,7 @@ Route::middleware(['auth', AuthAdmin::class])->group(function () {
     Route::get('/admin/category/{id}/edit', [AdminController::class, 'category_edit'])->name('admin.category.edit');
     Route::put('/admin/category/update', [AdminController::class, 'category_update'])->name('admin.category.update');
     Route::delete('/admin/category/{id}/delete', [AdminController::class, 'category_delete'])->name('admin.category.delete');
+    Route::get('/shop/{category}', [ShopController::class, 'index'])->name('shop.index');
 
     Route::get('/admin/products', [AdminController::class, 'products'])->name('admin.products');
     Route::get('/admin/product/add', [AdminController::class, 'product_add'])->name('admin.product.add');
@@ -92,10 +107,15 @@ Route::middleware(['auth', AuthAdmin::class])->group(function () {
     Route::get('/admin/order/{order_id}/details', [AdminController::class, 'order_details'])->name('admin.order.details');
     Route::put('/admin/order/update-status', [AdminController::class, 'update_order_status'])->name('admin.order.status.update');
 
+
     Route::get('/admin/slides', [AdminController::class, 'slides'])->name('admin.slides');
     Route::get('/admin/slide/add', [AdminController::class, 'slide_add'])->name('admin.slide.add');
     Route::post('/admin/slide/store', [AdminController::class, 'slide_store'])->name('admin.slide.store');
     Route::get('/admin/slide/{id}/edit', [AdminController::class, 'slide_edit'])->name('admin.slide.edit');
     Route::put('/admin/slide/update', [AdminController::class, 'slide_update'])->name('admin.slide.update');
     Route::delete('/admin/slide/{id}/delete', [AdminController::class, 'slide_delete'])->name('admin.slide.delete');
+    Route::get('/admin/contact', [AdminController::class, 'contacts'])->name('admin.contacts');
+    Route::delete('/admin/contact/{id}/delete', [AdminController::class, 'contact_delete'])->name('admin.contact.delete');
+
+    Route::get('/admin/search', [AdminController::class, 'search'])->name('admin.search');
 });

@@ -1,20 +1,24 @@
 <?php
 
 namespace App\Http\Controllers;
+
+use App\Models\Slide;
 use Surfsidemedia\Shoppingcart\Facades\Cart;
 
 use Illuminate\Http\Request;
 
 class WishListController extends Controller
 {
+    // or whatever query you use
     public function index(Request $request)
     {
+        $slides = Slide::all(); // or whatever query you use
         $items = Cart::instance('wishlist')->content();
-        return view('wishlist', compact('items'));
+        return view('wishlist', compact('items', 'slides'));
     }
     public function add_to_wishlist(Request $request)
     {
-        Cart::instance('wishlist')->add($request->id,$request->name,$request->quantity,$request->price)->associate('App\Models\Product');
+        Cart::instance('wishlist')->add($request->id, $request->name, $request->quantity, $request->price)->associate('App\Models\Product');
         return redirect()->back();
     }
 
@@ -22,7 +26,6 @@ class WishListController extends Controller
     {
         Cart::instance('wishlist')->remove($rowId);
         return redirect()->back();
-
     }
 
     public function empty_wishlist()
@@ -35,7 +38,7 @@ class WishListController extends Controller
     {
         $item = Cart::instance('wishlist')->get($rowId);
         Cart::instance('wishlist')->remove($rowId);
-        Cart::instance('cart')->add($item->id,$item->name,$item->qty,$item->price)->associate('App\Models\Product');
+        Cart::instance('cart')->add($item->id, $item->name, $item->qty, $item->price)->associate('App\Models\Product');
         return redirect()->back();
     }
 }
